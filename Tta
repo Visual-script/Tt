@@ -1,0 +1,86 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+
+-- Create GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "CustomLoadingGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Background
+local bg = Instance.new("Frame")
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+bg.BorderSizePixel = 0
+bg.Parent = screenGui
+
+-- Game Title
+local title = Instance.new("TextLabel")
+title.Text = "GROW A GARDEN"
+title.Font = Enum.Font.GothamBold
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Size = UDim2.new(1, 0, 0, 100)
+title.Position = UDim2.new(0, 0, 0.2, 0)
+title.BackgroundTransparency = 1
+title.Parent = bg
+
+-- Loading Text
+local loadingLabel = Instance.new("TextLabel")
+loadingLabel.Text = "Loading..."
+loadingLabel.Font = Enum.Font.Gotham
+loadingLabel.TextScaled = true
+loadingLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+loadingLabel.Size = UDim2.new(0.4, 0, 0, 40)
+loadingLabel.Position = UDim2.new(0.3, 0, 0.4, 0)
+loadingLabel.BackgroundTransparency = 1
+loadingLabel.Parent = bg
+
+-- Loading Bar BG
+local barBackground = Instance.new("Frame")
+barBackground.Size = UDim2.new(0.4, 0, 0, 25)
+barBackground.Position = UDim2.new(0.3, 0, 0.48, 0)
+barBackground.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+barBackground.BorderSizePixel = 0
+barBackground.Parent = bg
+
+-- Loading Bar Fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBackground
+
+-- Skip Button (disabled look)
+local skipText = Instance.new("TextLabel")
+skipText.Text = "Skip Loading [Not Recommended]"
+skipText.Font = Enum.Font.GothamSemibold
+skipText.TextColor3 = Color3.fromRGB(100, 100, 100)
+skipText.TextScaled = true
+skipText.Size = UDim2.new(0.4, 0, 0, 30)
+skipText.Position = UDim2.new(0.3, 0, 0.54, 0)
+skipText.BackgroundTransparency = 1
+skipText.Parent = bg
+
+-- Tip text
+local tipText = Instance.new("TextLabel")
+tipText.Text = "TIP: Skipping loading might cause some assets not fully loaded!"
+tipText.Font = Enum.Font.Gotham
+tipText.TextColor3 = Color3.fromRGB(200, 200, 200)
+tipText.TextScaled = true
+tipText.Size = UDim2.new(0.9, 0, 0, 30)
+tipText.Position = UDim2.new(0.05, 0, 0.6, 0)
+tipText.BackgroundTransparency = 1
+tipText.Parent = bg
+
+-- Animate loading to 99%
+local goal = { Size = UDim2.new(0.99, 0, 1, 0) }
+local tweenInfo = TweenInfo.new(5, Enum.EasingStyle.Linear)
+local tween = TweenService:Create(barFill, tweenInfo, goal)
+
+-- Start tween
+tween:Play()
+
+-- Freeze at 99% (do not destroy the GUI)
+-- You can later call screenGui:Destroy() manually when you're ready
